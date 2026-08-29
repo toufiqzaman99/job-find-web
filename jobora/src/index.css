@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: #0b0b0b;
+  --color-surface-2: #111111;
+  --color-ink: #fafafa;
+  --color-muted: #a7a6a6;
+  --color-subtle: #777777;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden; /* guard against any accidental horizontal overflow */
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+/* Full-viewport hero height with small-viewport-unit fallback */
+.hero-screen {
+  min-height: 100vh;
+}
+@supports (height: 100svh) {
+  .hero-screen {
+    min-height: 100svh;
+  }
+}
+
+/* Modal max height with dynamic-viewport-unit fallback */
+.modal-max {
+  max-height: 92vh;
+}
+@supports (height: 100dvh) {
+  .modal-max {
+    max-height: 92dvh;
+  }
+}
+
+::selection {
+  background: #fafafa;
+  color: #050505;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 8px;
+  border: 2px solid #050505;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
